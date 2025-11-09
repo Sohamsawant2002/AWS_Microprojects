@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Upload</title>
+</head>
+<body>
+    <h1>Upload Image</h1>
+    <input type="text" id="title" placeholder="Image title"><br><br>
+    <input type="file" id="file"><br><br>
+    <button onclick="upload()">Upload</button>
+
+    <script>
+        async function upload() {
+            const file = document.getElementById('file').files[0];
+            const title = document.getElementById('title').value;
+            const reader = new FileReader();
+            reader.onload = async function() {
+                const base64 = reader.result.split(',')[1];
+                const response = await fetch('https://synnvgnct4.execute-api.ap-south-1.amazonaws.com/prod', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({image: base64, title: title})
+                });
+                const data = await response.json();
+                alert(JSON.stringify(data));
+            };
+            reader.readAsDataURL(file);
+        }
+    </script>
+</body>
+</html>
